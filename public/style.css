@@ -1,0 +1,10 @@
+@import 'tailwindcss';
+
+body {
+    background-color: #ff979f;
+    font-family: "Tahoma";
+}
+
+h1, h2, label {
+    color: #dc033d;
+}

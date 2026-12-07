@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Login | EsToDoList{% endblock %}
+
+{% block content %}
+  <header class="bg-pink-600 text-white relative flex items-center justify-center p-4 w-full lg:hidden">
+    <div clss="max-w-5xl mx-auto px-4 py-4 flex items-center justify-center">
+      <h1 class="text-xl md:text-3xl font-bold text-pink-100 text-center md:hidden sm:hidden"> EsToDoList </h1>
+    </div>
+  </header>
+  <main class="flex items-center justify-center flex-col gap-10 min-h-[80vh] px-4">
+    <form action="/login" method="post" class="w-full max-w-md bg-white rounded-xl shadow p-6 space-y-4">
+
+      <h2 class="text-xl font-bold text-center">Entre com suas credenciais</h2>
+
+      {% if msgerro %}
+        <p class="bg-red-100 text-red-700 rounded-lg px-3 py-2">{{ msgerro }}</p>
+      {% endif %}
+
+      <label for="email" class="block text-sm font-medium">E-mail</label>
+      <input type="email" id="email" name="email" required class="w-full border rounded-lg px-3 py-3
+                 focus:outline-none focus:ring-2 focus:ring-indigo-400 text-pink-600">
+
+      <label for="senha" class="block text-sm font-medium">Senha</label>
+      <input type="password" id="senha" name="senha" required class="w-full border rounded-lg px-3 py-3
+                 focus:outline-none focus:ring-2 focus:ring-indigo-400 text-pink-600">
+
+      <button type="submit" class="w-full bg-indigo-600 text-white rounded-lg
+                 px-4 py-3 font-semibold hover:bg-indigo-700">
+        Entrar
+      </button>
+    </form>
+  </main>
+{% endblock %}
